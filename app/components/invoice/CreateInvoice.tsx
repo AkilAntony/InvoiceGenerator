@@ -15,7 +15,6 @@ import { Customer, Invoice } from "@/app/schema";
 import { Input } from "@/components/ui/input";
 import InvoiceSummary from "./InvoiceSummary";
 import { Divide } from "lucide-react";
- 
 
 const CreateInvoice = () => {
   const { customer: customers } = useCustomer();
@@ -88,7 +87,7 @@ const CreateInvoice = () => {
       const discount = (total * invoice.discount) / 100;
       return discount;
     } else return 0;
-  }, [invoice.selectedCustomer]);
+  }, [invoice.selectedCustomer, total, invoice.splitUp ]);
 
   const grandTotal = useMemo(() => {
     return total - discount;
@@ -118,7 +117,7 @@ const CreateInvoice = () => {
           </div>
 
           {/* Table Editor */}
-          <div className="mt-5 border rounded">
+          <div className="mt-5 border rounded" id="invoiceArea">
             <Table>
               <TableHeader className="bg-gray-200">
                 <TableRow>

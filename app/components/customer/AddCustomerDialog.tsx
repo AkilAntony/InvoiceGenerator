@@ -69,10 +69,10 @@ const AddCustomerDialog = ({
               </label>
               <Input
                 type="number"
-                placeholder="0"
+                placeholder="10"
                 min={0}
                 max={100}
-                value={discount}
+                // value={discount}
                 onChange={(e) => {
                   const value = Number(e.target.value);
 
